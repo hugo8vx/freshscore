@@ -321,11 +321,31 @@
       <h3>Ce qu'on en retient</h3>
       <ul class="checks">
         <li>Les erreurs sont presque toujours <b>d'un seul stade</b> : le modèle confond des voisins, pas une banane verte avec une pourrie.</li>
-        <li>Le plus difficile : <b>« abîmée » vs « pourrie »</b> (11 pourries vues comme abîmées). La frontière est floue, même pour nous.</li>
-        <li>Sur les 8 bananes de test, le classement est <b>parfait</b>, mais elles font aussi partie de l'entraînement : ce n'est pas un test indépendant.</li>
-        <li>Par rapport à l'évaluation précédente (2 photos seulement aux stades 3–4 : 78 % exact, 0,85 d'ordre), l'<b>ordre</b> s'est amélioré (0,90) avec un jeu de données bien plus équilibré.</li>
+        <li>Le plus difficile : <b>« abîmée » vs « pourrie »</b> (10 pourries vues comme abîmées). La frontière est floue, même pour nous.</li>
+        <li>Sur les 8 bananes de test, le classement est <b>presque parfait</b> : seules les n°1 et n°2, quasi identiques (25,8 contre 25,6), sont inversées. Elles font aussi partie de l'entraînement : d'où le test indépendant ci-dessous.</li>
+        <li>Le modèle a été réentraîné avec <code>torchvision.transforms.v2</code> et 12 variantes aléatoires par photo (au lieu de 6) : <b>75 %</b> de stades exacts (contre 73 %) et <b>99 %</b> à un stade près.</li>
       </ul>
     </div>
+  </div>
+
+  <div class="indep">
+    <div class="indep-head">
+      <span class="pill">Nouveau · test indépendant</span>
+      <h3><span data-ind="photos">2 210</span> photos que le modèle n'a jamais vues</h3>
+      <p class="muted">Tirées de <span data-ind="images_analysees">7 936</span> images de 3 datasets publics. Ces datasets regorgent de copies retouchées
+        (rotations, miroirs, décalages, bruit, recadrages) : chaque image est comparée aux autres dans ses 48 orientations
+        (<code>torchvision.transforms.v2</code>), les copies sont écartées, ainsi que <span data-ind="fuites_evitees">838</span> images trop proches
+        d'une photo d'entraînement. Ces datasets n'ont que 3 classes : on mesure si le score les range dans le bon ordre.</p>
+    </div>
+    <div class="kpis kpis-ind">
+      <div class="kpi"><b data-ind="o13">98 %</b><span>des paires « pas mûre » / « trop mûre » bien ordonnées</span></div>
+      <div class="kpi"><b data-ind="o23">98 %</b><span>des paires « mûre » / « trop mûre » bien ordonnées</span></div>
+      <div class="kpi"><b data-ind="o12">82 %</b><span>des paires « pas mûre » / « mûre » bien ordonnées</span></div>
+      <div class="kpi"><b data-ind="cavendish">61 %</b><span>de stades cohérents sur les photos « réelles » (banane posée sur une table)</span></div>
+    </div>
+    <p class="indep-note">⚠️ <b>Point faible identifié :</b> sur des photos prises sur une table, du bois ou du carrelage, les bananes vertes
+      sont souvent jugées « mûres ». Nos photos d'entraînement sont surtout sur fond blanc : la prochaine étape est d'en ajouter « en situation ».
+      Une augmentation plus forte (rotations libres, éclairages, flou) a été testée : elle faisait <em>baisser</em> les résultats, on ne l'a pas gardée.</p>
   </div>
 </section>
 
@@ -362,6 +382,8 @@
       <div class="doc-step"><span>1</span><div><b>Installer</b><pre><code>pip install torch torchvision pillow flask</code></pre></div></div>
       <div class="doc-step"><span>2</span><div><b>Entraîner et évaluer</b><pre><code>python3 train_stages.py --data ./mes_stades</code></pre><small>Calcule les embeddings, fait la validation croisée en 5 parties, affiche la matrice de confusion et sauvegarde <code>stages.pt</code>.</small></div></div>
       <div class="doc-step"><span>3</span><div><b>Classer des photos</b><pre><code>python3 train_stages.py --predict photos_test/*.png</code></pre></div></div>
+      <div class="doc-step"><span>⚖︎</span><div><b>Tester sur des photos jamais vues</b><pre><code>python3 build_test_set.py
+python3 evaluate.py</code></pre><small>Construit <code>test_independant/</code> (2 210 photos sans copies ni fuites) puis écrit le rapport <code>resultats/rapport_test.html</code>.</small></div></div>
       <div class="doc-step"><span>4</span><div><b>Exporter pour le web</b><pre><code>python3 export_web.py</code></pre><small>Convertit le modèle en <code>web/model.onnx</code> (un seul fichier, poids inclus) et vérifie qu'ONNX donne les mêmes probabilités que PyTorch.</small></div></div>
       <div class="doc-step"><span>★</span><div><b>Tester en local</b><pre><code>python3 -m http.server -d web 8000</code></pre><small>Puis ouvrir <code>http://localhost:8000</code>. En ligne, la caméra en direct demande une adresse <code>https://</code> (GitHub Pages).</small></div></div>
     </div>

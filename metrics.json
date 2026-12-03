@@ -1,12 +1,78 @@
 {
-  "date": "2026-12-03",
-  "photos": 150,
-  "folds": 5,
-  "per_stage": {"1_verte": 30, "2_mure": 32, "3_tres_mure": 22, "4_abimee": 34, "5_pourrie": 32},
+ "date": "2026-12-03",
+ "photos": 150,
+ "folds": 5,
+ "per_stage": {
+  "1_verte": 30,
+  "2_mure": 32,
+  "3_tres_mure": 22,
+  "4_abimee": 34,
+  "5_pourrie": 32
+ },
+ "exact": 0.75,
+ "within1": 0.99,
+ "mae": 0.27,
+ "spearman": 0.9,
+ "confusion": [
+  [
+   22,
+   7,
+   1,
+   0,
+   0
+  ],
+  [
+   3,
+   29,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   13,
+   6,
+   1
+  ],
+  [
+   0,
+   0,
+   6,
+   26,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   10,
+   22
+  ]
+ ],
+ "augmentation": "torchvision.transforms.v2 : RandomResizedCrop(0.6–1), RandomHorizontalFlip, ColorJitter(0.2, 0.2, 0.1), 12 variantes par photo",
+ "previous": {
   "exact": 0.73,
   "within1": 0.98,
-  "mae": 0.30,
-  "spearman": 0.90,
-  "confusion": [[26,3,0,0,1],[3,26,3,0,0],[0,4,14,4,0],[0,0,5,25,4],[0,0,2,11,19]],
-  "previous": {"exact": 0.78, "within1": 0.97, "spearman": 0.85, "note": "ancienne évaluation, seulement 2 photos aux stades 3 et 4"}
+  "spearman": 0.9,
+  "note": "modèle précédent (6 variantes par photo)"
+ },
+ "independant": {
+  "photos": 2210,
+  "par_classe": {
+   "1_pas_mure": 1313,
+   "2_mure": 415,
+   "3_trop_mure": 482
+  },
+  "ordre": {
+   "1_pas_mure < 2_mure": 0.821,
+   "1_pas_mure < 3_trop_mure": 0.977,
+   "2_mure < 3_trop_mure": 0.978
+  },
+  "coherent": 0.772,
+  "spearman": 0.582,
+  "cavendish": 0.607,
+  "fuites_evitees": 838,
+  "images_analysees": 7936
+ }
 }

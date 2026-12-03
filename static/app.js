@@ -249,6 +249,14 @@ fetch("metrics.json").then((r) => r.json()).then((m) => {
     el.dataset.p = ringVal[el.dataset.ring] * 100;
     if (el.closest(".in")) el.style.setProperty("--p", el.dataset.p);
   });
+
+  if (m.independant) {
+    const ind = m.independant, o = ind.ordre;
+    const v = { photos: ind.photos.toLocaleString("fr-FR"), images_analysees: ind.images_analysees.toLocaleString("fr-FR"),
+      fuites_evitees: ind.fuites_evitees.toLocaleString("fr-FR"), o13: fmtPct(o["1_pas_mure < 3_trop_mure"]),
+      o23: fmtPct(o["2_mure < 3_trop_mure"]), o12: fmtPct(o["1_pas_mure < 2_mure"]), cavendish: fmtPct(ind.cavendish) };
+    document.querySelectorAll("[data-ind]").forEach((el) => { el.textContent = v[el.dataset.ind] ?? el.textContent; });
+  }
   renderConfusion(m.confusion);
 });
 

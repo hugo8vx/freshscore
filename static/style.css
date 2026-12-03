@@ -341,3 +341,14 @@ pre code { background: none; padding: 0; }
 .stage-empty { grid-column: 1 / -1; aspect-ratio: 2; display: grid; place-content: center; justify-items: center; gap: .3rem; padding: 1rem; border-radius: 8px; text-align: center;
   font-size: .78rem; color: var(--muted); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 14%, #fff), color-mix(in srgb, var(--c) 14%, #fff) 10px, color-mix(in srgb, var(--c) 8%, #fff) 10px, color-mix(in srgb, var(--c) 8%, #fff) 20px); }
 .stage-empty span { font-size: 1.8rem; filter: hue-rotate(-40deg) saturate(1.4); }
+
+/* ---------- TEST INDÉPENDANT ---------- */
+.indep { margin-top: 2rem; background: var(--paper); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+.indep-head h3 { font-size: 1.5rem; margin: .8rem 0 .4rem; }
+.indep-head p { max-width: 60rem; }
+.kpis-ind { margin: 1.4rem 0 1rem; }
+.kpis-ind .kpi { box-shadow: none; background: #f3eedf; }
+.kpis-ind .kpi b { margin-top: 0; height: auto; line-height: 1.2; }
+.kpis-ind .kpi span { margin-top: .4rem; }
+.indep-note { background: #fbf1d1; color: #6d5410; border-radius: 12px; padding: .9rem 1.1rem; margin: 0; font-size: .92rem; }
+.indep-note em { font-style: normal; font-weight: 700; }
