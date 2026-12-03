@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshScore : l'IA qui donne un prix juste à chaque fruit</title>
+<meta name="description" content="FreshScore estime la maturité d'une banane sur une photo (score 0 à 100) pour ajuster automatiquement son prix et réduire le gaspillage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-dot"></span>FreshScore</a>
+  <nav>
+    <a href="#probleme">Le problème</a>
+    <a href="#solution">La solution</a>
+    <a href="#techno">La techno</a>
+    <a href="#donnees">Les données</a>
+    <a href="#resultats">Résultats</a>
+    <a href="#docs">Docs</a>
+  </nav>
+  <a class="btn btn-small" href="#demo">Tester un fruit</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill">Projet étudiant · Vision par ordinateur · Anti-gaspillage</span>
+    <h1>Le bon prix,<br><span class="grad-text">au bon stade.</span></h1>
+    <p class="lead">FreshScore regarde une photo de banane et lui donne un <b>score de maturité de 0 à 100</b>.
+      Le magasin s'en sert pour baisser le prix au bon moment, avant que le fruit finisse à la poubelle.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#demo">Tester une banane →</a>
+      <a class="btn btn-ghost" href="#techno">Comment ça marche</a>
+    </div>
+    <ul class="hero-stats">
+      <li><b data-metric="within1">98 %</b><span>à un stade près</span></li>
+      <li><b data-metric="spearman">0,90</b><span>corrélation d'ordre</span></li>
+      <li><b data-metric="photos">150</b><span>photos annotées</span></li>
+    </ul>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="phone">
+      <div class="phone-cam">
+        <img id="heroImg" src="img/test/banana1.png" alt="">
+        <div class="scanline"></div>
+        <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+      </div>
+      <div class="phone-readout">
+        <div class="ro-row"><span>Score</span><b id="heroScore">25</b><small>/100</small></div>
+        <div class="ripebar"><i id="heroCursor"></i></div>
+        <div class="ro-row ro-price"><span id="heroStage">Mûre</span><b id="heroPrice">Prix plein</b></div>
+      </div>
+    </div>
+    <div class="float-card fc1">🍌 Stade 2 · Mûre</div>
+    <div class="float-card fc2">💶 -30 % appliqué</div>
+  </div>
+</section>
+
+<!-- RIPENESS SCALE BAND -->
+<section class="scale-band">
+  <div class="scale">
+    <div class="scale-bar"></div>
+    <div class="scale-labels">
+      <span>0 · Verte</span><span>25 · Mûre</span><span>50 · Très mûre</span><span>75 · Abîmée</span><span>100 · Pourrie</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="probleme" class="section">
+  <div class="section-head">
+    <span class="kicker">01 · Le problème</span>
+    <h2>Un fruit trop mûr ne vaut pas zéro.<br>Mais en rayon, on le traite comme tel.</h2>
+  </div>
+  <div class="cards3">
+    <article class="card">
+      <div class="card-ico">🗑️</div>
+      <h3>Jeté trop tôt</h3>
+      <p>Une banane tachetée reste parfaitement bonne. Sans remise au bon moment, personne ne l'achète et elle finit au rebut.</p>
+    </article>
+    <article class="card">
+      <div class="card-ico">⏱️</div>
+      <h3>Étiquetage à la main</h3>
+      <p>Aujourd'hui, un employé repère les fruits abîmés et colle des étiquettes. C'est lent, irrégulier, et ça dépend de qui fait la tournée.</p>
+    </article>
+    <article class="card">
+      <div class="card-ico">📉</div>
+      <h3>Remise tout ou rien</h3>
+      <p>Les rabais arrivent tard et en un seul coup (souvent -50 %). Il manque une baisse progressive qui suit l'état réel du fruit.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="section section-alt">
+  <div class="section-head">
+    <span class="kicker">02 · La solution</span>
+    <h2>Une photo, un score, un prix.</h2>
+    <p class="sub">FreshScore transforme l'aspect d'un fruit en un nombre que le système de caisse peut utiliser directement.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-n">1</span>
+      <div class="step-ico">📸</div>
+      <h3>Photo</h3>
+      <p>Une caméra au-dessus du rayon, ou un employé avec un téléphone, prend une photo du fruit.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <span class="step-n">2</span>
+      <div class="step-ico">🧠</div>
+      <h3>Score 0 à 100</h3>
+      <p>Le réseau de neurones estime le stade de maturité et calcule un score continu, pas juste « frais / pourri ».</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <span class="step-n">3</span>
+      <div class="step-ico">🏷️</div>
+      <h3>Prix dynamique</h3>
+      <p>Chaque palier de score correspond à une remise. L'étiquette électronique se met à jour toute seule.</p>
+    </div>
+  </div>
+
+  <div class="tiers">
+    <h3 class="tiers-title">Exemple de grille de prix <small>(hypothèse de démonstration, à calibrer avec un magasin)</small></h3>
+    <div class="tier-row" id="tierRow"></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="section demo-section">
+  <div class="section-head">
+    <span class="kicker">03 · Démo en direct</span>
+    <h2>Testez le modèle, maintenant.</h2>
+    <p class="sub">Visez une banane avec la caméra, déposez une photo ou choisissez un exemple. Le modèle tourne <b>directement dans votre navigateur</b> : aucune image ne quitte votre appareil.</p>
+  </div>
+
+  <div class="mode-tabs">
+    <button data-mode="cam" class="on">📷 Caméra en direct</button>
+    <button data-mode="photo">🖼️ Photo</button>
+    <span class="model-status" id="modelStatus">Chargement du modèle…</span>
+  </div>
+  <div class="demo">
+    <div class="demo-left">
+      <div id="camPanel">
+        <div class="cam" id="cam">
+          <video id="video" playsinline muted autoplay></video>
+          <canvas id="frozen" hidden></canvas>
+          <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+          <div class="cam-live" id="camLive" hidden><b id="liveScore">–</b><span id="liveStage"></span></div>
+          <div class="cam-start" id="camStart">
+            <div class="drop-ico">📷</div>
+            <button class="btn" id="camBtn">Activer la caméra</button>
+            <p>L'image reste sur votre appareil : rien n'est envoyé sur Internet.</p>
+          </div>
+        </div>
+        <div class="cam-actions" id="camActions" hidden>
+          <button class="btn" id="snapBtn">⏸ Figer</button>
+          <button class="btn btn-ghost" id="flipBtn" title="Changer de caméra">🔄 Caméra</button>
+        </div>
+        <p class="hint">Cadrez une banane entière dans le carré, de préférence sur un fond uni et bien éclairé.</p>
+      </div>
+
+      <div id="photoPanel" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <div class="drop-inner" id="dropInner">
+            <div class="drop-ico">⬆️</div>
+            <b>Glissez une photo ici</b>
+            <span>ou touchez pour en choisir une / en prendre une</span>
+          </div>
+          <img id="preview" alt="" hidden>
+          <div class="scanning" id="scanning" hidden><div class="scanline"></div></div>
+        </label>
+        <p class="hint">Exemples : nos 8 bananes de test, de la moins mûre (1) à la plus pourrie (8)</p>
+        <div class="samples" id="samples"></div>
+      </div>
+    </div>
+
+    <div class="demo-right" id="result">
+      <div class="result-empty" id="resultEmpty">
+        <div class="gauge-ghost"></div>
+        <p>Le résultat s'affichera ici.</p>
+      </div>
+      <div class="result-body" id="resultBody" hidden>
+        <div class="gauge">
+          <svg viewBox="0 0 200 120">
+            <defs>
+              <linearGradient id="gg" x1="0" x2="1">
+                <stop offset="0" stop-color="#5c9e3a"/><stop offset=".3" stop-color="#d9d23a"/>
+                <stop offset=".5" stop-color="#f5c932"/><stop offset=".72" stop-color="#b9772b"/>
+                <stop offset="1" stop-color="#3b2a1e"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+            <line id="needle" x1="100" y1="105" x2="100" y2="50" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="100" cy="105" r="6" fill="var(--ink)"/>
+          </svg>
+          <div class="gauge-val"><b id="rScore">0</b><span>/100</span></div>
+        </div>
+        <div class="r-stage"><span class="badge" id="rStage">Stade</span> <span id="rConf" class="muted"></span></div>
+        <div class="probs" id="rProbs"></div>
+        <div class="price-box" id="rPrice">
+          <div><span class="muted">Prix suggéré</span><b id="rPriceLabel">-</b></div>
+          <div class="price-calc"><s id="rOld">2,49 €/kg</s><b id="rNew">2,49 €/kg</b></div>
+          <p id="rAdvice"></p>
+        </div>
+      </div>
+      <p class="error" id="rError" hidden></p>
+    </div>
+  </div>
+
+  <div class="rank-card">
+    <div>
+      <h3>Défi : remettre les 8 bananes dans l'ordre</h3>
+      <p class="muted">On mélange les 8 photos de test, le modèle les classe uniquement à partir de son score.</p>
+    </div>
+    <button class="btn" id="rankBtn">Lancer le classement</button>
+    <div class="rank-track" id="rankTrack"></div>
+    <p class="rank-verdict" id="rankVerdict"></p>
+  </div>
+</section>
+
+<!-- TECH -->
+<section id="techno" class="section section-dark">
+  <div class="section-head">
+    <span class="kicker">04 · La techno</span>
+    <h2>Un réseau pré-entraîné, une petite tête apprise,<br>et un score qui respecte l'ordre.</h2>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipe-node"><span class="pn-ico">🖼️</span><b>Photo</b><small>n'importe quel format</small></div>
+    <div class="pipe-link"></div>
+    <div class="pipe-node"><span class="pn-ico">⬜</span><b>Mise au carré + JPEG</b><small><code>pad_square</code> · <code>jpeg_norm</code></small></div>
+    <div class="pipe-link"></div>
+    <div class="pipe-node pn-big"><span class="pn-ico">🧊</span><b>MobileNetV2 (gelé)</b><small>pré-entraîné ImageNet → vecteur de 1 280 nombres</small></div>
+    <div class="pipe-link"></div>
+    <div class="pipe-node pn-accent"><span class="pn-ico">🎯</span><b>Couche linéaire</b><small>1 280 → 5 stades · cibles douces</small></div>
+    <div class="pipe-link"></div>
+    <div class="pipe-node"><span class="pn-ico">📊</span><b>Score 0–100</b><small>moyenne des stades pondérée</small></div>
+    <div class="pipe-link"></div>
+    <div class="pipe-node"><span class="pn-ico">📱</span><b>Dans le navigateur</b><small>export ONNX · 8,9 Mo · ONNX Runtime Web</small></div>
+  </div>
+
+  <div class="tech-grid">
+    <article class="tech-card">
+      <h3>Pourquoi des stades ordonnés ?</h3>
+      <p>Notre premier modèle (<code>train_fruit_quality.py</code>) classait « frais / pourri ». Problème : un classificateur donne une <em>confiance</em>, pas un <em>degré</em> de pourriture. Il jugeait « pourrie à 95 % » une banane parfaite.</p>
+      <p>On a donc découpé la maturité en <b>5 stades ordonnés</b> et appris au modèle que se tromper d'un stade est moins grave que se tromper de quatre.</p>
+    </article>
+
+    <article class="tech-card">
+      <h3>Les cibles douces</h3>
+      <p>Au lieu de dire « 100 % stade 3 », on donne au modèle une petite cloche centrée sur le bon stade (σ = 0,7). Les voisins reçoivent un peu de poids.</p>
+      <div class="soft" id="softViz"></div>
+      <div class="soft-ctrl">
+        <span>Vrai stade :</span>
+        <button data-s="0">1</button><button data-s="1">2</button><button data-s="2" class="on">3</button><button data-s="3">4</button><button data-s="4">5</button>
+      </div>
+    </article>
+
+    <article class="tech-card">
+      <h3>Le calcul du score</h3>
+      <p>Le modèle sort 5 probabilités <i>p₁…p₅</i>. Le score est leur moyenne pondérée, ramenée sur 100 :</p>
+      <div class="formula">score = 100 × Σ (stadeᵢ − 1) · pᵢ / 4</div>
+      <p>Une banane hésitant entre « mûre » et « très mûre » obtient ~37 : un nombre exploitable pour fixer un prix, même entre deux stades.</p>
+    </article>
+
+    <article class="tech-card">
+      <h3>Les pièges qu'on a évités</h3>
+      <ul class="checks">
+        <li><b>Format de fichier :</b> certaines classes Kaggle sont en PNG, d'autres en JPG. Tout est ré-encodé en JPEG pour que le modèle ne triche pas sur le format.</li>
+        <li><b>Images écrasées :</b> on complète en carré avec la couleur des coins au lieu de déformer le fruit.</li>
+        <li><b>Classes déséquilibrées :</b> chaque stade pèse autant à l'entraînement, même s'il a moins de photos.</li>
+        <li><b>Fuites :</b> les copies d'une même photo (rotations, bruit) restent du même côté entraînement / validation.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="donnees" class="section">
+  <div class="section-head">
+    <span class="kicker">05 · Les données</span>
+    <h2>150 photos, 5 stades, triées une par une.</h2>
+    <p class="sub">Sources : datasets Kaggle publics « Fruit Ripeness: Unripe, Ripe, and Rotten » et « Vietnamese Cavendish Banana Ripeness », plus nos propres photos (préfixe <code>perso_</code>). Les stades 3 et 4 ont été triés à la main sur miniatures. Seules nos propres photos sont affichées ici.</p>
+  </div>
+  <div class="stages" id="stages"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="resultats" class="section section-alt">
+  <div class="section-head">
+    <span class="kicker">06 · Résultats</span>
+    <h2>Évalué honnêtement : chaque photo jugée par un modèle qui ne l'a jamais vue.</h2>
+    <p class="sub">Validation croisée en <span data-metric="folds">5</span> parties sur <span data-metric="photos">150</span> photos · entraînement du <span data-metric="date">3 décembre 2026</span>.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="ring" data-ring="within1"></div><b data-metric="within1">98 %</b><span>à un stade près</span></div>
+    <div class="kpi"><div class="ring" data-ring="exact"></div><b data-metric="exact">73 %</b><span>stade exact</span></div>
+    <div class="kpi"><div class="ring" data-ring="spearman"></div><b data-metric="spearman">0,90</b><span>corrélation d'ordre (Spearman)</span></div>
+    <div class="kpi"><div class="ring ring-inv" data-ring="mae"></div><b data-metric="mae">0,30</b><span>erreur moyenne (en stades)</span></div>
+  </div>
+
+  <div class="results-grid">
+    <div class="conf-card">
+      <h3>Matrice de confusion</h3>
+      <p class="muted">Lignes = vrai stade, colonnes = stade prédit. La diagonale = bonnes réponses.</p>
+      <div class="conf" id="conf"></div>
+    </div>
+    <div class="read-card">
+      <h3>Ce qu'on en retient</h3>
+      <ul class="checks">
+        <li>Les erreurs sont presque toujours <b>d'un seul stade</b> : le modèle confond des voisins, pas une banane verte avec une pourrie.</li>
+        <li>Le plus difficile : <b>« abîmée » vs « pourrie »</b> (11 pourries vues comme abîmées). La frontière est floue, même pour nous.</li>
+        <li>Sur les 8 bananes de test, le classement est <b>parfait</b>, mais elles font aussi partie de l'entraînement : ce n'est pas un test indépendant.</li>
+        <li>Par rapport à l'évaluation précédente (2 photos seulement aux stades 3–4 : 78 % exact, 0,85 d'ordre), l'<b>ordre</b> s'est amélioré (0,90) avec un jeu de données bien plus équilibré.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section">
+  <div class="section-head">
+    <span class="kicker">07 · Limites & feuille de route</span>
+    <h2>Ce qui marche, ce qui manque, et la suite.</h2>
+  </div>
+  <div class="roadmap">
+    <div class="rm-item done"><span class="rm-dot"></span><b>V1 · Frais / pourri</b><p>Classification simple avec MobileNetV2. Trop binaire pour fixer un prix.</p></div>
+    <div class="rm-item done"><span class="rm-dot"></span><b>V2 · Score ordonné</b><p>5 stades, cibles douces, score 0–100, validation croisée. <em>On est ici.</em></p></div>
+    <div class="rm-item"><span class="rm-dot"></span><b>Plus de données</b><p>20 à 50 photos de plus par stade intermédiaire, étiquettes relues à plusieurs.</p></div>
+    <div class="rm-item"><span class="rm-dot"></span><b>Conditions réelles</b><p>Photos de rayon de supermarché : éclairage néon, régimes entiers, emballages.</p></div>
+    <div class="rm-item"><span class="rm-dot"></span><b>Autres fruits</b><p>Avocat, tomate, pomme : même méthode, un dossier de stades par fruit.</p></div>
+    <div class="rm-item"><span class="rm-dot"></span><b>Prix connecté</b><p>Relier le score aux étiquettes électroniques avec une grille validée par un magasin.</p></div>
+  </div>
+  <div class="limits">
+    <h3>Limites actuelles, en toute transparence</h3>
+    <div class="limit-tags">
+      <span>Peu de photos par stade</span><span>Une seule variété (Cavendish)</span><span>Fonds et éclairages variés</span><span>Stades 3 et 4 étiquetés à l'œil</span><span>Testé sur banane uniquement</span><span>Grille de prix non validée en magasin</span>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section id="docs" class="section section-dark">
+  <div class="section-head">
+    <span class="kicker">08 · Documentation</span>
+    <h2>Reproduire nos résultats en 3 commandes.</h2>
+  </div>
+  <div class="docs">
+    <div class="doc-steps">
+      <div class="doc-step"><span>1</span><div><b>Installer</b><pre><code>pip install torch torchvision pillow flask</code></pre></div></div>
+      <div class="doc-step"><span>2</span><div><b>Entraîner et évaluer</b><pre><code>python3 train_stages.py --data ./mes_stades</code></pre><small>Calcule les embeddings, fait la validation croisée en 5 parties, affiche la matrice de confusion et sauvegarde <code>stages.pt</code>.</small></div></div>
+      <div class="doc-step"><span>3</span><div><b>Classer des photos</b><pre><code>python3 train_stages.py --predict photos_test/*.png</code></pre></div></div>
+      <div class="doc-step"><span>4</span><div><b>Exporter pour le web</b><pre><code>python3 export_web.py</code></pre><small>Convertit le modèle en <code>web/model.onnx</code> (un seul fichier, poids inclus) et vérifie qu'ONNX donne les mêmes probabilités que PyTorch.</small></div></div>
+      <div class="doc-step"><span>★</span><div><b>Tester en local</b><pre><code>python3 -m http.server -d web 8000</code></pre><small>Puis ouvrir <code>http://localhost:8000</code>. En ligne, la caméra en direct demande une adresse <code>https://</code> (GitHub Pages).</small></div></div>
+    </div>
+    <div class="tree">
+<pre><b>projet_fraicheur_fruits-2/</b>
+├── <span class="t-file">train_stages.py</span>        <span class="t-c"># script principal : score 0–100</span>
+├── <span class="t-file">train_fruit_quality.py</span> <span class="t-c"># V1 frais/pourri + fonctions communes</span>
+├── <span class="t-file">stages.pt</span>              <span class="t-c"># modèle entraîné</span>
+├── <b>mes_stades/</b>             <span class="t-c"># 1 dossier par stade (l'ordre = le numéro)</span>
+│   ├── 1_verte/  2_mure/  3_tres_mure/
+│   └── 4_abimee/ 5_pourrie/
+├── <span class="t-file">export_web.py</span>          <span class="t-c"># modèle → web/model.onnx</span>
+├── <b>photos_test/</b>            <span class="t-c"># banana1 (verte) … banana8 (pourrie)</span>
+├── <b>site/</b>                   <span class="t-c"># version locale (serveur Flask)</span>
+└── <b>web/</b>                    <span class="t-c"># ce site, 100 % statique (GitHub Pages)</span>
+    ├── index.html  model.onnx  data.json
+    └── static/  img/</pre>
+      <div class="api">
+        <b>Comment marche la version web</b>
+        <pre><code>photo / image caméra
+→ réduction 256 px, mise au carré, JPEG 90
+→ redimension 224×224 (comme en Python)
+→ model.onnx dans le navigateur
+→ 5 probabilités → score 0–100</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="brand"><span class="brand-dot"></span>FreshScore</div>
+  <p>Projet étudiant de vision par ordinateur · PyTorch · MobileNetV2 · Données Kaggle publiques + photos perso.</p>
+  <p class="muted">Les chiffres affichés viennent de notre dernière évaluation. La grille de prix est une hypothèse de démonstration.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

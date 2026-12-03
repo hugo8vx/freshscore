@@ -1,0 +1,133 @@
+{
+ "samples": [
+  "banana1.png",
+  "banana2.png",
+  "banana3.png",
+  "banana4.png",
+  "banana5.png",
+  "banana6.png",
+  "banana7.png",
+  "banana8.png"
+ ],
+ "stages": [
+  {
+   "folder": "1_verte",
+   "count": 30,
+   "examples": []
+  },
+  {
+   "folder": "2_mure",
+   "count": 32,
+   "examples": [
+    "perso_banana1.png",
+    "perso_banana2.png"
+   ]
+  },
+  {
+   "folder": "3_tres_mure",
+   "count": 22,
+   "examples": [
+    "perso_banana3.png",
+    "perso_banana4.png"
+   ]
+  },
+  {
+   "folder": "4_abimee",
+   "count": 34,
+   "examples": [
+    "perso_banana5.png",
+    "perso_banana6.png"
+   ]
+  },
+  {
+   "folder": "5_pourrie",
+   "count": 32,
+   "examples": [
+    "perso_banana7.png",
+    "perso_banana8.png"
+   ]
+  }
+ ],
+ "reference": {
+  "banana1.png": {
+   "score": 25.3,
+   "probs": [
+    0.209,
+    0.584,
+    0.196,
+    0.01,
+    0.001
+   ]
+  },
+  "banana2.png": {
+   "score": 26.0,
+   "probs": [
+    0.204,
+    0.573,
+    0.203,
+    0.019,
+    0.001
+   ]
+  },
+  "banana3.png": {
+   "score": 49.9,
+   "probs": [
+    0.017,
+    0.201,
+    0.561,
+    0.212,
+    0.009
+   ]
+  },
+  "banana4.png": {
+   "score": 50.8,
+   "probs": [
+    0.008,
+    0.188,
+    0.579,
+    0.213,
+    0.012
+   ]
+  },
+  "banana5.png": {
+   "score": 74.3,
+   "probs": [
+    0.003,
+    0.01,
+    0.2,
+    0.587,
+    0.201
+   ]
+  },
+  "banana6.png": {
+   "score": 74.4,
+   "probs": [
+    0.002,
+    0.004,
+    0.207,
+    0.589,
+    0.197
+   ]
+  },
+  "banana7.png": {
+   "score": 92.0,
+   "probs": [
+    0.001,
+    0.002,
+    0.02,
+    0.27,
+    0.708
+   ]
+  },
+  "banana8.png": {
+   "score": 92.7,
+   "probs": [
+    0.0,
+    0.0,
+    0.008,
+    0.273,
+    0.719
+   ]
+  }
+ }
+}
